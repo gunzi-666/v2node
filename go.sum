@@ -1156,6 +1156,8 @@ github.com/grpc-ecosystem/grpc-gateway v1.9.0/go.mod h1:vNeuVxBJEsws4ogUvrchl83t
 github.com/grpc-ecosystem/grpc-gateway v1.16.0/go.mod h1:BDjrQk3hbvj6Nolgz8mAMFbcEtjT1g+wF4CSlocrBnw=
 github.com/grpc-ecosystem/grpc-gateway/v2 v2.7.0/go.mod h1:hgWBS7lorOAVIJEQMi4ZsPv9hVvWI6+ch50m39Pf2Ks=
 github.com/grpc-ecosystem/grpc-gateway/v2 v2.11.3/go.mod h1:o//XUCC/F+yRGJoPO/VU0GSB0f8Nhgmxx0VIRUvaC0w=
+github.com/gunzi-666/Xray-core v0.0.0-20261210084254-196d1b76bed3 h1:HMAornjCjByP1D2RY4c3sSLtcQyCNDdJtu4bbLWEKZA=
+github.com/gunzi-666/Xray-core v0.0.0-20261210084254-196d1b76bed3/go.mod h1:jOzZpL5/w0HODwTecjk8J0FtFec1IP4zqOAff4Sir6k=
 github.com/hashicorp/consul/api v1.1.0/go.mod h1:VmuI/Lkw1nC05EYQWNKwWGbkg+FbDBtguAZLlVdkD9Q=
 github.com/hashicorp/consul/api v1.10.1/go.mod h1:XjsvQN+RJGWI2TWy1/kqaE16HrR2J/FWgkYjdZQsX9M=
 github.com/hashicorp/consul/api v1.20.0/go.mod h1:nR64eD44KQ59Of/ECwt2vUmIK2DKsDzAwTmwmLl8Wpo=
@@ -1718,8 +1720,6 @@ github.com/wlynxg/anet v0.0.5 h1:J3VJGi1gvo0JwZ/P1/Yc/8p63SoW98B5dHkYDmpgvvU=
 github.com/wlynxg/anet v0.0.5/go.mod h1:eay5PRQr7fIVAMbTbchTnO9gG65Hg/uYGdc7mguHxoA=
 github.com/wyx2685/REALITY v0.0.0-20261102081311-25ea3c0fa255 h1:Rxt7jZsxrTa7FDZtanNXZi4j5rewRBkvF+FWExH98VM=
 github.com/wyx2685/REALITY v0.0.0-20261102081311-25ea3c0fa255/go.mod h1:ptlSkJ8k/7IDauNH0SA96JPOo+nYGLTv2Y3UMpwvAsY=
-github.com/wyx2685/xray-core v0.0.0-20261210053515-8b958a12d3cb h1:RNO+ZgNy2kOAuTihzl7fqxT4oQ5FDSc0O6L1ruhjJBA=
-github.com/wyx2685/xray-core v0.0.0-20261210053515-8b958a12d3cb/go.mod h1:jOzZpL5/w0HODwTecjk8J0FtFec1IP4zqOAff4Sir6k=
 github.com/xdg-go/pbkdf2 v1.0.0/go.mod h1:jrpuAogTd400dnrH08LKmI/xc1MbPOebTwRqcT5RDeI=
 github.com/xdg-go/scram v1.0.2/go.mod h1:1WAq6h33pAW+iRreB34OORO2Nf7qel3VV3fjBj+hCSs=
 github.com/xdg-go/scram v1.1.2/go.mod h1:RT/sEzTbU5y00aCK8UOx6R7YryM0iF1N2MOmC3kKLN4=
