@@ -9,10 +9,12 @@ import (
 	panel "github.com/wyx2685/v2node/api/v2board"
 )
 
-// 规则动作，命中多条规则时按 封禁 > 阻断 > 记录 处理。
+// 规则动作，命中多条规则时按 封禁 > 重置 > 阻断 > 记录 处理。
+// 重置只阻断命中的连接，面板重置订阅的 uuid 后随用户列表同步生效，不在本节点暂停该用户。
 const (
 	ActionLog   = "log"
 	ActionBlock = "block"
+	ActionReset = "reset"
 	ActionBan   = "ban"
 )
 
@@ -26,6 +28,8 @@ const (
 func severity(action string) int {
 	switch action {
 	case ActionBan:
+		return 4
+	case ActionReset:
 		return 3
 	case ActionBlock:
 		return 2

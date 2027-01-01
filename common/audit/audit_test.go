@@ -89,9 +89,10 @@ func TestAuditor(t *testing.T) {
 		{ID: 3, Action: "ban", Match: []string{"bad.com"}},
 		{ID: 4, Action: "drop", Match: []string{"x.com"}},
 		{ID: 5, Action: "block", Match: []string{"???"}},
+		{ID: 6, Action: "reset", Match: []string{"share.com", "bad.com"}},
 	})
-	if n := len(*a.rules.Load()); n != 3 {
-		t.Fatalf("应加载 3 条规则，实际 %d", n)
+	if n := len(*a.rules.Load()); n != 4 {
+		t.Fatalf("应加载 4 条规则，实际 %d", n)
 	}
 
 	// 只记录：放行；同一目标去重计数
@@ -122,7 +123,7 @@ func TestAuditor(t *testing.T) {
 		t.Fatal("取出后应清空")
 	}
 
-	// 同时命中记录与封禁：取封禁，并在本节点封禁 10 分钟
+	// 同时命中记录、重置与封禁：取封禁，并在本节点封禁 10 分钟
 	if !a.Check(3, "3.3.3.3", "udp", domain("bad.com", 443)) {
 		t.Fatal("封禁应阻断")
 	}
@@ -136,6 +137,18 @@ func TestAuditor(t *testing.T) {
 	now = now.Add(BanDuration)
 	if a.Check(3, "3.3.3.3", "tcp", domain("good.com", 443)) {
 		t.Fatal("封禁到期后应放行")
+	}
+
+	// 重置：阻断命中的连接，但不在本节点暂停该用户
+	if !a.Check(4, "4.4.4.4", "tcp", domain("cdn.share.com", 443)) {
+		t.Fatal("重置应阻断命中的连接")
+	}
+	if a.Check(4, "4.4.4.4", "tcp", domain("good.com", 443)) {
+		t.Fatal("重置不应暂停该用户访问其它目标")
+	}
+	recs = a.Flush()
+	if len(recs) != 1 || recs[0].RuleID != 6 || recs[0].Action != "reset" {
+		t.Fatalf("重置记录不符: %+v", recs)
 	}
 
 	// 上报失败放回，与新记录合并
